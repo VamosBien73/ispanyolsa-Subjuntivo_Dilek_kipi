@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Subjuntivo - VaBien Akademi</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --bg-hover: #22222f;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #a78bfa;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+            --text-primary: #f5f5f7;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --error: #ef4444;
+            --error-bg: rgba(239, 68, 68, 0.12);
+            --warning: #f59e0b;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(139, 92, 246, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        .header { text-align: center; padding: 30px 20px; }
+
+        .brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+        .brand-icon {
+            width: 50px; height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 20px;
+        }
+
+        .brand-text { font-size: 24px; font-weight: 600; }
+        .brand-text span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .test-title { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+        .test-subtitle { color: var(--text-secondary); font-size: 14px; margin-bottom: 25px; }
+
+        /* Grammar Box */
+        .grammar-box {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-accent);
+        }
+
+        .grammar-box h3 {
+            color: var(--accent-secondary);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 650px) {
+            .grammar-grid { grid-template-columns: 1fr; }
+        }
+
+        .grammar-item {
+            background: var(--bg-secondary);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .grammar-item strong {
+            color: var(--accent-secondary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .grammar-item code {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c4b5fd;
+        }
+
+        .conj-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .conj-item {
+            background: var(--bg-secondary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .conj-item .person { color: var(--text-muted); font-size: 10px; }
+        .conj-item .form { color: var(--accent-secondary); font-weight: 600; }
+
+        /* Stats Bar */
+        .stats-bar { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 25px; }
+
+        .stat-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .stat-value { font-family: monospace; font-size: 18px; font-weight: 700; color: var(--accent-secondary); }
+        .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+
+        #timer.warning { color: var(--warning); }
+        #timer.danger { color: var(--error); }
+
+        .progress-section { margin-bottom: 30px; }
+        .progress-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+        .progress-percent { font-weight: 700; color: var(--accent-primary); }
+        .progress-bar { height: 8px; background: var(--bg-secondary); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent-gradient); border-radius: 10px; transition: width 0.5s; }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .question-card.answered-correct { border-color: var(--success); background: var(--success-bg); }
+        .question-card.answered-wrong { border-color: var(--error); background: var(--error-bg); }
+
+        .question-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; }
+
+        .question-number {
+            width: 34px; height: 34px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 13px;
+            color: var(--accent-secondary);
+            flex-shrink: 0;
+        }
+
+        .question-content { flex: 1; }
+
+        .question-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .tag-istek { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .tag-duygu { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .tag-olasilik { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .tag-suphe { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .tag-cekim { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        .tag-emir { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+        .tag-zamir { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+
+        .question-text { font-size: 15px; line-height: 1.6; }
+        .question-text .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px dashed var(--accent-primary);
+            margin: 0 4px;
+            text-align: center;
+        }
+
+        .question-hint {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        @media (max-width: 500px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover:not(.disabled) {
+            background: var(--bg-hover);
+            border-color: var(--border-accent);
+        }
+
+        .option.correct { border-color: var(--success); background: var(--success-bg); }
+        .option.wrong { border-color: var(--error); background: var(--error-bg); }
+        .option.disabled { cursor: not-allowed; opacity: 0.7; }
+
+        .option-marker {
+            width: 26px; height: 26px;
+            border-radius: 6px;
+            background: var(--bg-card);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; font-size: 11px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-marker { background: var(--success); color: white; }
+        .option.wrong .option-marker { background: var(--error); color: white; }
+
+        .option-text { flex: 1; font-size: 14px; }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .feedback.correct { background: var(--success-bg); border-left: 4px solid var(--success); color: #a7f3d0; }
+        .feedback.wrong { background: var(--error-bg); border-left: 4px solid var(--error); color: #fecaca; }
+
+        .section-divider { display: flex; align-items: center; gap: 12px; margin: 30px 0; }
+        .section-line { flex: 1; height: 1px; background: var(--border-accent); }
+        .section-title {
+            font-size: 11px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px;
+            color: var(--accent-secondary);
+            padding: 5px 14px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .submit-section { text-align: center; margin-top: 40px; padding: 30px; }
+
+        .submit-btn {
+            padding: 16px 45px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+            padding: 20px;
+        }
+
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .result-icon { font-size: 60px; margin-bottom: 15px; }
+        .result-title { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+        .result-subtitle { color: var(--text-secondary); margin-bottom: 20px; font-size: 14px; }
+
+        .result-score { display: inline-block; padding: 15px 40px; background: var(--bg-secondary); border-radius: 12px; margin-bottom: 20px; }
+        .score-value { font-family: monospace; font-size: 48px; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .score-max { font-size: 20px; color: var(--text-muted); }
+
+        .result-stats { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+        .result-stat-value { font-size: 24px; font-weight: 700; }
+        .correct-color { color: var(--success); }
+        .wrong-color { color: var(--error); }
+        .result-stat-label { font-size: 11px; color: var(--text-muted); }
+
+        .restart-btn {
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">VA</div>
+                <div class="brand-text">VaBien <span>Akademi</span></div>
+            </div>
+            <div class="level-badge">📖 Nivel B1-B2</div>
+            <h1 class="test-title">El Subjuntivo (Dilek Kipi)</h1>
+            <p class="test-subtitle">İstek, duygu, olasılık, şüphe yapıları ve olumsuz emir</p>
+        </header>
+
+        <div class="grammar-box">
+            <h3>📚 Subjuntivo Kullanım Kuralları</h3>
+            <div class="grammar-grid">
+                <div class="grammar-item">
+                    <strong>1. İstek (Deseo)</strong>
+                    <code>querer que</code> + subjuntivo<br>
+                    <small>Mis padres quieren que yo <em>estudie</em>.</small>
+                </div>
+                <div class="grammar-item">
+                    <strong>2. Duygu (Emoción)</strong>
+                    <code>alegrarse de que</code>, <code>temer que</code>, <code>sentir que</code><br>
+                    <small>Me alegro de que <em>hables</em> bien.</small>
+                </div>
+                <div class="grammar-item">
+                    <strong>3. Olasılık (Probabilidad)</strong>
+                    <code>es posible que</code>, <code>puede ser que</code><br>
+                    <small>Es posible que <em>llueva</em> mañana.</small>
+                </div>
+                <div class="grammar-item">
+                    <strong>4. Şüphe/Olumsuzluk</strong>
+                    <code>no creer que</code>, <code>dudar que</code> → subjuntivo<br>
+                    <code>creer que</code> → indicativo ⚠️
+                </div>
+            </div>
+            <div class="conj-table">
+                <div class="conj-item"><div class="person">tengo →</div><div class="form">tenga</div></div>
+                <div class="conj-item"><div class="person">hago →</div><div class="form">haga</div></div>
+                <div class="conj-item"><div class="person">salgo →</div><div class="form">salga</div></div>
+                <div class="conj-item"><div class="person">pongo →</div><div class="form">ponga</div></div>
+                <div class="conj-item"><div class="person">digo →</div><div class="form">diga</div></div>
+                <div class="conj-item"><div class="person">vengo →</div><div class="form">venga</div></div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div>
+                    <div class="stat-label">Süre</div>
+                    <div class="stat-value" id="timer">25:00</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div>
+                    <div class="stat-label">Sorular</div>
+                    <div class="stat-value">30</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div>
+                    <div class="stat-label">Puan</div>
+                    <div class="stat-value" id="currentScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>Tamamlanan</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <form id="quizForm"></form>
+
+        <div class="submit-section">
+            <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">
+                Testi Bitir →
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="resultsModal">
+        <div class="modal">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2 class="result-title" id="resultTitle">Tebrikler!</h2>
+            <p class="result-subtitle" id="resultSubtitle">Testi tamamladınız</p>
+            <div class="result-score">
+                <span class="score-value" id="finalScore">0</span>
+                <span class="score-max">/100</span>
+            </div>
+            <div class="result-stats">
+                <div>
+                    <div class="result-stat-value correct-color" id="correctCount">0</div>
+                    <div class="result-stat-label">Doğru</div>
+                </div>
+                <div>
+                    <div class="result-stat-value wrong-color" id="wrongCount">0</div>
+                    <div class="result-stat-label">Yanlış</div>
+                </div>
+            </div>
+            <button class="restart-btn" onclick="location.reload()">🔄 Tekrar Dene</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // BÖLÜM 1: İSTEK (QUERER QUE) - 1-6
+            {id:1,tag:"istek",tagText:"Querer que",sentence:"Mis padres quieren que yo ___ en España.",hint:"(Ailem İspanya'da okumamı istiyor)",options:["estudio","estudie","estudiar","estudiaba"],correct:1,explanation:"QUERER QUE + SUBJUNTIVO: İstek ifadelerinde yan cümle subjuntivo olur. estudiar → yo estudie, tú estudies, él estudie, nosotros estudiemos, vosotros estudiéis, ellos estudien."},
+            {id:2,tag:"istek",tagText:"Querer que",sentence:"Nosotros queremos que Fenerbahçe ___ el partido.",hint:"(Fenerbahçe'nin maçı kazanmasını istiyoruz)",options:["gana","gane","ganar","ganamos"],correct:1,explanation:"QUERER QUE + SUBJUNTIVO: ganar → gane (él/ella formu)."},
+            {id:3,tag:"istek",tagText:"Querer que",sentence:"Mi madre quiere que nosotros ___ temprano.",hint:"(Annem erken gelmemizi istiyor)",options:["venimos","vengamos","venir","vengan"],correct:1,explanation:"QUERER QUE + SUBJUNTIVO: Venir düzensiz → vengo → venga, vengamos (nosotros)."},
+            {id:4,tag:"istek",tagText:"Querer que",sentence:"El profesor quiere que los estudiantes ___ los deberes.",hint:"(Öğretmen öğrencilerin ödev yapmasını istiyor)",options:["hacen","hagan","hacer","hacemos"],correct:1,explanation:"QUERER QUE + SUBJUNTIVO: Hacer düzensiz → hago → haga → hagan (ellos)."},
+            {id:5,tag:"istek",tagText:"Querer que",sentence:"Quiero que tú ___ la verdad.",hint:"(Doğruyu söylemeni istiyorum)",options:["dices","digas","decir","diga"],correct:1,explanation:"QUERER QUE + SUBJUNTIVO: Decir düzensiz → digo → diga → digas (tú)."},
+            {id:6,tag:"istek",tagText:"Querer que",sentence:"Queremos que vosotros ___ a la fiesta.",hint:"(Partiye gelmenizi istiyoruz)",options:["venís","vengáis","venir","vengan"],correct:1,explanation:"QUERER QUE + SUBJUNTIVO: Venir → vengáis (vosotros)."},
+
+            // BÖLÜM 2: DUYGU (EMOCIÓN) - 7-12
+            {id:7,tag:"duygu",tagText:"Alegrarse de que",sentence:"Me alegro de que tu nivel de español ___ mejor.",hint:"(İspanyolca seviyenin daha iyi olmasına seviniyorum)",options:["es","sea","ser","está"],correct:1,explanation:"ALEGRARSE DE QUE + SUBJUNTIVO: Sevinç ifadesi → subjuntivo. ser → sea."},
+            {id:8,tag:"duygu",tagText:"Alegrarse de que",sentence:"Me alegro de que ___ español muy bien.",hint:"(Güzel İspanyolca konuşmandan mutluluk duyuyorum)",options:["hablas","hables","hablar","hablamos"],correct:1,explanation:"ALEGRARSE DE QUE + SUBJUNTIVO: hablar → tú hables."},
+            {id:9,tag:"duygu",tagText:"Alegrarse de que",sentence:"Me alegro de que ___ muy inteligente.",hint:"(Çok zeki olmandan mutluluk duyuyorum)",options:["eres","seas","ser","serás"],correct:1,explanation:"ALEGRARSE DE QUE + SUBJUNTIVO: ser → seas (tú)."},
+            {id:10,tag:"duygu",tagText:"Temer que",sentence:"Yo temo que el avión ___.",hint:"(Uçağın geç kalkmasından korkuyorum)",options:["retrasa","retrase","retrasar","retrasamos"],correct:1,explanation:"TEMER QUE + SUBJUNTIVO: Korku ifadesi → subjuntivo. retrasar → retrase."},
+            {id:11,tag:"duygu",tagText:"Sentir que",sentence:"Yo siento que ___ el avión.",hint:"(Uçağı kaçırmana üzülüyorum)",options:["pierdes","pierdas","perder","perdemos"],correct:1,explanation:"SENTIR QUE + SUBJUNTIVO: Üzüntü ifadesi → subjuntivo. perder → pierdas (e→ie)."},
+            {id:12,tag:"duygu",tagText:"Sentir que",sentence:"¿Tú sientes que yo ___ el avión?",hint:"(Uçağı kaçırmama üzüldün mü?)",options:["pierdo","pierda","perder","perdemos"],correct:1,explanation:"SENTIR QUE + SUBJUNTIVO: perder → yo pierda."},
+
+            // BÖLÜM 3: OLASILIK (PROBABILIDAD) - 13-18
+            {id:13,tag:"olasilik",tagText:"Es posible que",sentence:"Es posible que mañana ___.",hint:"(Yarın yağmur yağması mümkün)",options:["llueve","llueva","llover","llovemos"],correct:1,explanation:"ES POSIBLE QUE + SUBJUNTIVO: Olasılık → subjuntivo. llover → llueva."},
+            {id:14,tag:"olasilik",tagText:"Puede ser que",sentence:"Puede ser que Fenerbahçe ___ este partido.",hint:"(Fenerbahçe bu maçı kazanabilir)",options:["gana","gane","ganar","ganamos"],correct:1,explanation:"PUEDE SER QUE + SUBJUNTIVO: Olasılık → subjuntivo. ganar → gane."},
+            {id:15,tag:"olasilik",tagText:"No es probable que",sentence:"No es probable que Galatasaray ___ esta copa.",hint:"(Galatasaray'ın bu kupayı alması olası değil)",options:["gana","gane","ganar","ganamos"],correct:1,explanation:"NO ES PROBABLE QUE + SUBJUNTIVO: İmkansızlık → subjuntivo. ganar → gane."},
+            {id:16,tag:"olasilik",tagText:"Es posible que",sentence:"Es posible que ellos ___ tarde.",hint:"(Geç gelmeleri mümkün)",options:["llegan","lleguen","llegar","llegamos"],correct:1,explanation:"ES POSIBLE QUE + SUBJUNTIVO: llegar → lleguen."},
+            {id:17,tag:"olasilik",tagText:"Puede ser que",sentence:"Puede ser que María no ___ venir.",hint:"(María'nın gelemeyebilmesi mümkün)",options:["puede","pueda","poder","podemos"],correct:1,explanation:"PUEDE SER QUE + SUBJUNTIVO: poder → pueda (o→ue)."},
+            {id:18,tag:"olasilik",tagText:"Es probable que",sentence:"Es probable que nosotros ___ el examen.",hint:"(Sınavı geçmemiz muhtemel)",options:["aprobamos","aprobemos","aprobar","aprueban"],correct:1,explanation:"ES PROBABLE QUE + SUBJUNTIVO: aprobar → aprobemos (nosotros)."},
+
+            // BÖLÜM 4: ŞÜPHE / OLUMSUZLUK - 19-24
+            {id:19,tag:"suphe",tagText:"No creer que",sentence:"No creo que mi amigo ___ el examen de B2 en junio.",hint:"(Arkadaşımın B2 sınavını geçeceğini sanmıyorum)",options:["aprueba","apruebe","aprobar","aprobamos"],correct:1,explanation:"NO CREER QUE + SUBJUNTIVO: Olumsuz inanç → subjuntivo. aprobar → apruebe."},
+            {id:20,tag:"suphe",tagText:"Creer que ⚠️",sentence:"Creo que yo ___ el examen de B2 en junio.",hint:"(Haziran'da B2 sınavını geçeceğime inanıyorum)",options:["apruebe","aprobaré","aprobar","aprobemos"],correct:1,explanation:"CREER QUE + INDICATIVO: ⚠️ Olumlu inanç = indicativo kullanılır! aprobaré (gelecek zaman)."},
+            {id:21,tag:"suphe",tagText:"Dudar que",sentence:"Dudo que los nuevos estudiantes ___ español rápido.",hint:"(Yeni öğrencilerin hızlı İspanyolca öğreneceğinden şüpheliyim)",options:["aprenden","aprendan","aprender","aprendemos"],correct:1,explanation:"DUDAR QUE + SUBJUNTIVO: Şüphe → subjuntivo. aprender → aprendan."},
+            {id:22,tag:"suphe",tagText:"Creer que ⚠️",sentence:"Creo que mi hermano ___ a España el cuatro de abril.",hint:"(Kardeşimin 4 Nisan'da İspanya'ya gideceğine inanıyorum)",options:["viaje","viajará","viajar","viajemos"],correct:1,explanation:"CREER QUE + INDICATIVO: ⚠️ Olumlu = indicativo. viajará (gelecek zaman)."},
+            {id:23,tag:"suphe",tagText:"No creer que",sentence:"No creo que mi madre ___ a España el cuatro de abril.",hint:"(Annemin 4 Nisan'da İspanya'ya gideceğini sanmıyorum)",options:["viaja","viaje","viajará","viajar"],correct:1,explanation:"NO CREER QUE + SUBJUNTIVO: Olumsuz = subjuntivo. viajar → viaje."},
+            {id:24,tag:"suphe",tagText:"No pensar que",sentence:"No pienso que él ___ razón.",hint:"(Onun haklı olduğunu düşünmüyorum)",options:["tiene","tenga","tener","tenemos"],correct:1,explanation:"NO PENSAR QUE + SUBJUNTIVO: Olumsuz düşünce → subjuntivo. tener → tenga."},
+
+            // BÖLÜM 5: OLUMSUZ EMİR + NESNE ZAMİRLERİ - 25-30
+            {id:25,tag:"emir",tagText:"Imperativo Negativo",sentence:"¡No ___! (hablar - tú)",hint:"(Konuşma!)",options:["hablas","hables","habla","hablé"],correct:1,explanation:"OLUMSUZ EMİR (tú): No + subjuntivo kullanılır. hablar → ¡No hables!"},
+            {id:26,tag:"emir",tagText:"Imperativo Negativo",sentence:"¡No ___! (fumar - vosotros)",hint:"(Sigara içmeyin!)",options:["fumáis","fuméis","fuman","fumen"],correct:1,explanation:"OLUMSUZ EMİR (vosotros): No + subjuntivo. fumar → ¡No fuméis!"},
+            {id:27,tag:"emir",tagText:"Imperativo Negativo",sentence:"¡No ___ el café por la mañana! (beber - tú)",hint:"(Sabah kahve içme!)",options:["bebes","bebas","bebe","beba"],correct:1,explanation:"OLUMSUZ EMİR (tú): No + subjuntivo. beber → ¡No bebas!"},
+            {id:28,tag:"zamir",tagText:"OD + Imp. Negativo",sentence:"El bolígrafo... ¡No ___ ___! (tirar)",hint:"(Kalemi atma! - Onu atma! lo = onu)",options:["tires lo","lo tires","tiralo","lo tira"],correct:1,explanation:"OLUMSUZ EMİR + NESNE ZAMİRİ: Zamir fiilden ÖNCE gelir. ¡No LO tires! (Asla 'No tires lo' olmaz!)"},
+            {id:29,tag:"zamir",tagText:"OD + Imp. Afirmativo",sentence:"El bolígrafo... ¡___! (tirar + lo)",hint:"(Kalemi at! - Onu at!)",options:["Tires lo","Lo tira","Tíralo","Lo tires"],correct:2,explanation:"OLUMLU EMİR + NESNE ZAMİRİ: Zamir fiilden SONRA ve bitişik yazılır. tira + lo = ¡Tíralo! (Asla 'lo tira' olmaz!)"},
+            {id:30,tag:"zamir",tagText:"OD + Imp. Negativo",sentence:"La mesa... ¡No ___ ___ sobre ella! (poner - la)",hint:"(Onu masanın üstüne koyma!)",options:["pongas la","la pongas","ponla","la pone"],correct:1,explanation:"OLUMSUZ EMİR + NESNE ZAMİRİ: ¡No LA pongas! Zamir fiilden önce gelir."}
+        ];
+
+        const totalQuestions = 30;
+        let userAnswers = {};
+        let timeLeft = 25 * 60;
+        let timerInterval;
+
+        const tagClasses = {'istek':'tag-istek','duygu':'tag-duygu','olasilik':'tag-olasilik','suphe':'tag-suphe','cekim':'tag-cekim','emir':'tag-emir','zamir':'tag-zamir'};
+        const sectionTitles = {1:'🔴 İstek İfadeleri (Querer que)',7:'💛 Duygu İfadeleri (Emoción)',13:'🟢 Olasılık İfadeleri (Probabilidad)',19:'🔵 Şüphe / Olumsuzluk',25:'🩷 Olumsuz Emir + Nesne Zamirleri'};
+
+        function renderQuestions() {
+            const form = document.getElementById('quizForm');
+            let html = '';
+
+            questions.forEach((q, i) => {
+                if (sectionTitles[q.id]) {
+                    html += '<div class="section-divider"><div class="section-line"></div><span class="section-title">'+sectionTitles[q.id]+'</span><div class="section-line"></div></div>';
+                }
+
+                const letters = ['A', 'B', 'C', 'D'];
+                html += '<div class="question-card" data-question="'+q.id+'">' +
+                    '<div class="question-header"><span class="question-number">'+String(q.id).padStart(2,'0')+'</span>' +
+                    '<div class="question-content"><span class="question-tag '+tagClasses[q.tag]+'">'+q.tagText+'</span>' +
+                    '<p class="question-text">'+q.sentence.replace('___','<span class="blank">___</span>')+'<span class="question-hint">'+q.hint+'</span></p></div></div>' +
+                    '<div class="options-grid">';
+
+                q.options.forEach((opt, j) => {
+                    html += '<div class="option" data-value="'+j+'"><span class="option-marker">'+letters[j]+'</span><span class="option-text">'+opt+'</span></div>';
+                });
+
+                html += '</div><div class="feedback"></div></div>';
+            });
+
+            form.innerHTML = html;
+            initializeOptions();
+        }
+
+        function initializeOptions() {
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (this.classList.contains('disabled')) return;
+
+                    const card = this.closest('.question-card');
+                    const questionNum = parseInt(card.dataset.question);
+                    const value = parseInt(this.dataset.value);
+                    const q = questions.find(x => x.id === questionNum);
+                    const feedback = card.querySelector('.feedback');
+
+                    card.querySelectorAll('.option').forEach(opt => opt.classList.add('disabled'));
+                    userAnswers[questionNum] = value;
+
+                    const correctOption = card.querySelector('[data-value="'+q.correct+'"]');
+                    correctOption.classList.add('correct');
+
+                    if (value === q.correct) {
+                        this.classList.add('correct');
+                        card.classList.add('answered-correct');
+                        feedback.className = 'feedback correct show';
+                        feedback.innerHTML = '<strong>✓ Doğru!</strong> '+q.explanation;
+                        document.getElementById('currentScore').textContent = parseInt(document.getElementById('currentScore').textContent) + 3;
+                    } else {
+                        this.classList.add('wrong');
+                        card.classList.add('answered-wrong');
+                        feedback.className = 'feedback wrong show';
+                        feedback.innerHTML = '<strong>✗ Yanlış</strong> - Doğru: <strong>'+q.options[q.correct]+'</strong><br><br>'+q.explanation;
+                    }
+
+                    updateProgress();
+                });
+            });
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                const el = document.getElementById('timer');
+                el.textContent = m.toString().padStart(2,'0')+':'+s.toString().padStart(2,'0');
+                el.classList.remove('warning','danger');
+                if (timeLeft <= 300 && timeLeft > 60) el.classList.add('warning');
+                else if (timeLeft <= 60) el.classList.add('danger');
+                if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
+            }, 1000);
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const percent = Math.round((answered / totalQuestions) * 100);
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            let correctCount = 0;
+
+            questions.forEach(q => {
+                const card = document.querySelector('[data-question="'+q.id+'"]');
+                const userAnswer = userAnswers[q.id];
+                const feedback = card.querySelector('.feedback');
+
+                card.querySelectorAll('.option').forEach(opt => opt.classList.add('disabled'));
+
+                if (userAnswer === q.correct) {
+                    correctCount++;
+                } else if (userAnswer === undefined) {
+                    card.classList.add('answered-wrong');
+                    card.querySelector('[data-value="'+q.correct+'"]').classList.add('correct');
+                    feedback.className = 'feedback wrong show';
+                    feedback.innerHTML = '<strong>⚠️ Cevaplanmadı</strong> - Doğru: <strong>'+q.options[q.correct]+'</strong><br><br>'+q.explanation;
+                }
+            });
+
+            const score = Math.round((correctCount / totalQuestions) * 100);
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = totalQuestions - correctCount;
+
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const subtitle = document.getElementById('resultSubtitle');
+
+            if (score >= 90) { icon.textContent = '🏆'; title.textContent = 'Mükemmel!'; subtitle.textContent = 'Subjuntivo\'yu çok iyi biliyorsunuz!'; }
+            else if (score >= 70) { icon.textContent = '🎉'; title.textContent = 'Çok İyi!'; subtitle.textContent = 'Başarılı bir performans!'; }
+            else if (score >= 50) { icon.textContent = '📚'; title.textContent = 'İyi Çalışma'; subtitle.textContent = 'Biraz daha pratik faydalı olabilir.'; }
+            else { icon.textContent = '💪'; title.textContent = 'Devam Et!'; subtitle.textContent = 'Subjuntivo kurallarını tekrar gözden geçirin.'; }
+
+            document.getElementById('resultsModal').classList.add('show');
+            document.getElementById('submitBtn').disabled = true;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            startTimer();
+        });
+    </script>
+</body>
+</html>
